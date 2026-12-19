@@ -1,0 +1,32 @@
+1. Tạo project laravel
+
+2. Kết nối mysql
+
+- .env : thư mục để kết nối DB
+- tạo Migration: dùng để tạo bảng trong DB
+
+* Migration là file code mô tả cấu trúc bảng. Lợi ích:
+
+* Cả nhóm cùng chạy một lệnh là có database giống hệt nhau.
+* Sửa cấu trúc bảng có lịch sử, có thể quay lui.
+
+- khai báo model và quan hệ:
+
+* $fillable: danh sách cột được phép gán hàng loạt (ví dụ Subject::create([...])). Đây là cơ chế bảo mật, chống người dùng gửi thêm trường lạ lên để sửa dữ liệu nhạy cảm.
+* hasMany ("có nhiều"): một môn có nhiều câu hỏi → $subject->questions trả về danh sách câu hỏi.
+* belongsTo ("thuộc về"): một câu hỏi thuộc một môn → $question->subject trả về môn đó.
+
+3. Tạo dữ liệu mẫu (Seeder)
+
+4. Tạo HomeController
+
+- index() là hàm xử lý khi người dùng vào trang chủ.
+- Subject::withCount('questions')->get() lấy tất cả môn học từ database, kèm số câu hỏi của mỗi môn (lưu ở thuộc tính questions_count).
+- view('home', compact('subjects')) mở file resources/views/home.blade.php và gửi biến $subjects sang đó.
+
+    4.1 Tạo file resources/views/layouts/app.blade.php
+
+* @yield('content'): "chỗ trống" để mỗi trang con đổ nội dung vào.
+* @auth ... @else ... @endauth: nếu đã đăng nhập thì hiện tên + nút đăng xuất, ngược lại hiện nút đăng nhập/đăng ký.
+* @csrf: tạo token bảo mật chống tấn công CSRF. Mọi form POST trong Laravel đều bắt buộc có, thiếu sẽ báo lỗi 419.
+* Đăng xuất dùng form POST (không dùng link) vì đăng xuất làm thay đổi trạng thái, nên không nên là GET.

@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans:
+        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+}
+
+/* ===== Avatar bằng ảnh thật ===== */
+.avatar-photo {
+    display: block;
+    object-fit: cover; /* ảnh không méo: cắt phần thừa để vừa vòng tròn */
+    background: #e5e7eb;
+}
+
+/* ===== Khung bằng ảnh PNG trong suốt ===== */
+.avatar-wrap.frame-img {
+    padding: calc(
+        var(--size) * 0.12
+    ); /* chừa chỗ cho vòng khung nằm bên ngoài avatar */
+}
+.avatar-frame-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 2; /* nằm TRÊN avatar */
+    pointer-events: none; /* click xuyên qua khung */
+}
+
+/* ===== Ảnh nền hồ sơ bằng ảnh thật ===== */
+.cover-img {
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); /* chữ trắng vẫn đọc được trên ảnh sáng */
+}
